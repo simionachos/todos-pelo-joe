@@ -1,0 +1,6 @@
+{
+  "name": "Todos pelo Joe",
+  "description": "Landing page institucional da campanha solidária Todos pelo Joe e curso de formação Estruturas Clínicas na Psicanálise Lacaniana.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
