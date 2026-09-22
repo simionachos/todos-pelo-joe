@@ -1,7 +1,7 @@
 import React from 'react';
 import { CAMPAIGN_META } from '../data/campaignData';
 import { Logo } from './Logo';
-import { Heart, BookOpen, Calendar, ArrowUpRight, Share2, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Heart, BookOpen, ArrowUpRight, Share2 } from 'lucide-react';
 
 interface HeroProps {
   onOpenShareModal: () => void;
@@ -17,33 +17,20 @@ export const Hero: React.FC<HeroProps> = ({ onOpenShareModal }) => {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Brand Logo Display */}
-        <div className="flex justify-center mb-7">
+        <div className="flex justify-center mb-8">
           <Logo variant="full" />
-        </div>
-
-        {/* Top Badges */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-6 text-center">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#2E4D64]/10 text-[#2E4D64] border border-[#2E4D64]/15 shadow-2xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#F0A26A]" />
-            Curso Livre com Membros da EBP & AMP
-          </span>
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#5F7666]/10 text-[#5F7666] border border-[#5F7666]/20 shadow-2xs">
-            <Calendar className="w-3.5 h-3.5" />
-            05 de Outubro a 14 de Dezembro
-          </span>
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F0A26A]/15 text-[#B85717] border border-[#F0A26A]/30 shadow-2xs">
-            <Heart className="w-3.5 h-3.5 fill-current" />
-            100% Revertido à Campanha Todos pelo Joe
-          </span>
         </div>
 
         {/* Main Editorial Headlines strictly based on requested copy */}
         <div className="max-w-4xl mx-auto text-center">
           <h1
-            className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#2E4D64] leading-[1.18]"
+            className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#2E4D64] leading-[1.15]"
             style={{ fontFamily: 'var(--font-serif)' }}
           >
-            {CAMPAIGN_META.courseTitle}
+            <span className="block">Estruturas Clínicas</span>
+            <span className="block text-2xl sm:text-4xl lg:text-5xl font-semibold mt-2 sm:mt-3 text-[#2E4D64]/90">
+              Fundamentos da Prática Clínica Lacaniana
+            </span>
           </h1>
 
           <p className="mt-6 text-lg sm:text-xl text-[#2E4D64]/90 max-w-3xl mx-auto leading-relaxed font-normal">
@@ -82,26 +69,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenShareModal }) => {
               <Share2 className="w-4 h-4 text-[#F0A26A]" />
               <span>Compartilhar</span>
             </button>
-          </div>
-
-          {/* Value Micro-props */}
-          <div className="mt-8 pt-6 border-t border-[#2E4D64]/10 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm text-[#2E4D64]/75">
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#5F7666]" />
-              9 Encontros Semanais pelo Zoom
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#5F7666]" />
-              Acesso de 1 Ano às Gravações
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#5F7666]" />
-              Garantia de 7 Dias após 05/10
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#5F7666]" />
-              Plataforma Kiwify
-            </span>
           </div>
         </div>
       </div>

@@ -62,30 +62,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenShareModal }) => {
           ))}
         </nav>
 
-        {/* Action Buttons */}
-        <div className="hidden sm:flex items-center gap-2.5">
-          <button
-            onClick={onOpenShareModal}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-[#2E4D64] bg-white border border-[#2E4D64]/20 hover:border-[#F0A26A] hover:text-[#F0A26A] rounded-full transition-all shadow-2xs"
-            title="Compartilhar campanha"
-          >
-            <Share2 className="w-3.5 h-3.5" />
-            <span>Compartilhar</span>
-          </button>
-
-          <a
-            href={CAMPAIGN_META.vakinhaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-[#5F7666] bg-[#5F7666]/10 hover:bg-[#5F7666]/20 rounded-full transition-all"
-          >
-            <Heart className="w-3.5 h-3.5 text-[#5F7666] fill-current" />
-            <span>Vakinha</span>
-          </a>
-
+        {/* Action Button */}
+        <div className="hidden sm:flex items-center">
           <a
             href="#investimento"
-            className="inline-flex items-center gap-1.5 px-4.5 py-2 text-xs font-bold uppercase tracking-wider text-white bg-[#2E4D64] hover:bg-[#22394a] rounded-full shadow-sm hover:shadow transition-all"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#2E4D64] hover:bg-[#22394a] rounded-full shadow-sm hover:shadow transition-all"
           >
             <Lock className="w-3.5 h-3.5 text-[#F5BD67]" />
             <span>INSCREVER-ME</span>
