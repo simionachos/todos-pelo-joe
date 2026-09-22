@@ -6,39 +6,59 @@
 import React, { useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { StorySection } from './components/StorySection';
-import { CourseSection } from './components/CourseSection';
-import { CheckoutSection } from './components/CheckoutSection';
+import { WhyStudySection } from './components/WhyStudySection';
+import { ScheduleSection } from './components/ScheduleSection';
+import { TargetAudienceSection } from './components/TargetAudienceSection';
+import { ProfessorsSection } from './components/ProfessorsSection';
+import { HowItWorksSection } from './components/HowItWorksSection';
+import { CauseSection } from './components/CauseSection';
+import { InvestmentSection } from './components/InvestmentSection';
 import { FaqSection } from './components/FaqSection';
+import { FinalCtaSection } from './components/FinalCtaSection';
 import { Footer } from './components/Footer';
 import { ShareModal } from './components/ShareModal';
 import { CAMPAIGN_META } from './data/campaignData';
-import { BookOpen, Heart } from 'lucide-react';
+import { Lock, Heart } from 'lucide-react';
 
 export default function App() {
   const [shareModalOpen, setShareModalOpen] = useState(false);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F1EEE7] font-sans text-[#1C2D3A] selection:bg-[#F0A26A]/30 selection:text-[#2E4D64]">
-      {/* Top Navigation Bar */}
+      {/* Navigation Header */}
       <Header onOpenShareModal={() => setShareModalOpen(true)} />
 
-      {/* Main Landing Content */}
+      {/* Main Landing Page Structure strictly according to the outline */}
       <main className="flex-1">
-        {/* Hero: Headline, Brand & Progress */}
+        {/* 1. Hero / primeira dobra */}
         <Hero onOpenShareModal={() => setShareModalOpen(true)} />
 
-        {/* Narrative: Joel's Story & Journey */}
-        <StorySection onOpenShareModal={() => setShareModalOpen(true)} />
+        {/* 2. Por que estudar estruturas clínicas? */}
+        <WhyStudySection />
 
-        {/* The Course: Curriculum, Faculty & Schedule */}
-        <CourseSection />
+        {/* 3. O que será estudado */}
+        <ScheduleSection />
 
-        {/* Checkout & Donations: Kiwify, Vakinha, PIX */}
-        <CheckoutSection onOpenShareModal={() => setShareModalOpen(true)} />
+        {/* 4. Para quem é o Curso Livre */}
+        <TargetAudienceSection />
 
-        {/* FAQ: Questions & Transparency */}
+        {/* 5. Professores */}
+        <ProfessorsSection />
+
+        {/* 6. Como funciona */}
+        <HowItWorksSection />
+
+        {/* 7. Causa 'Todos pelo Joe' */}
+        <CauseSection onOpenShareModal={() => setShareModalOpen(true)} />
+
+        {/* 8 & 9. Investimento & Garantia */}
+        <InvestmentSection />
+
+        {/* 10. FAQ */}
         <FaqSection />
+
+        {/* 11. CTA final (CHAMADA PARA AÇÃO - resumo e um chamado) */}
+        <FinalCtaSection />
       </main>
 
       {/* Footer */}
@@ -63,11 +83,11 @@ export default function App() {
         </a>
 
         <a
-          href="#inscricao"
+          href="#investimento"
           className="flex-1 flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#2E4D64] shadow-xs"
         >
-          <BookOpen className="w-4 h-4 text-[#F5BD67]" />
-          <span>Curso Kiwify</span>
+          <Lock className="w-4 h-4 text-[#F5BD67]" />
+          <span>INSCREVER-ME</span>
         </a>
       </div>
     </div>

@@ -19,13 +19,13 @@ export const Footer: React.FC = () => {
             <p className="text-sm text-white/80 max-w-sm leading-relaxed">
               Uma iniciativa solidária que reúne psicanalistas da Escola Brasileira de Psicanálise (EBP) 
               e da Associação Mundial de Psicanálise (AMP) para transformar transmissão clínica em suporte vital 
-              ao tratamento do Joel.
+              ao tratamento oncológico de Joel.
             </p>
 
             <div className="pt-2 flex items-center gap-2 text-xs text-[#F5BD67]">
               <Heart className="w-4 h-4 fill-current text-[#F0A26A]" />
               <span className="font-semibold tracking-wide">
-                Mais pessoas, mais possibilidades, mais vida.
+                Aprender também é uma forma de cuidar.
               </span>
             </div>
           </div>
@@ -37,33 +37,43 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-sm text-white/75">
               <li>
-                <a href="#causa" className="hover:text-white transition-colors">
-                  A Causa Solidária
+                <a href="#por-que-estudar" className="hover:text-white transition-colors">
+                  Por que estudar estruturas clínicas?
                 </a>
               </li>
               <li>
-                <a href="#historia" className="hover:text-white transition-colors">
-                  História de Joel
+                <a href="#conteudo" className="hover:text-white transition-colors">
+                  O que será estudado (Cronograma)
                 </a>
               </li>
               <li>
-                <a href="#curso" className="hover:text-white transition-colors">
-                  Grade Curricular e Metodologia
+                <a href="#para-quem" className="hover:text-white transition-colors">
+                  Para quem é o Curso Livre
                 </a>
               </li>
               <li>
                 <a href="#professores" className="hover:text-white transition-colors">
-                  Corpo Docente (EBP / AMP)
+                  Professores (EBP / AMP)
                 </a>
               </li>
               <li>
-                <a href="#inscricao" className="hover:text-white transition-colors">
-                  Inscrição no Curso (Kiwify)
+                <a href="#como-funciona" className="hover:text-white transition-colors">
+                  Como funciona
+                </a>
+              </li>
+              <li>
+                <a href="#causa" className="hover:text-white transition-colors">
+                  Causa 'Todos pelo Joe'
+                </a>
+              </li>
+              <li>
+                <a href="#investimento" className="hover:text-white transition-colors">
+                  Investimento & Garantia
                 </a>
               </li>
               <li>
                 <a href="#faq" className="hover:text-white transition-colors">
-                  Perguntas Frequentes
+                  Perguntas Frequentes (FAQ)
                 </a>
               </li>
             </ul>
@@ -103,24 +113,29 @@ export const Footer: React.FC = () => {
               </a>
             </div>
 
-            <p className="text-xs text-white/60 leading-relaxed">
-              Meta do tratamento: <strong>R$ 570.000,00</strong> destinado à quimioterapia em altas doses, transplante autólogo de medula/células-tronco e cirurgia oncológica em centro de referência.
-            </p>
+            <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white/70 space-y-1">
+              <p className="font-semibold text-white/90">
+                100% dos Recursos Revertidos
+              </p>
+              <p>
+                Toda a renda líquida das inscrições e doações é destinada ao tratamento médico de Joel.
+              </p>
+            </div>
           </div>
         </div>
 
-        {/* Bottom copyright & Back to top */}
+        {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
           <p>
-            © {new Date().getFullYear()} Todos pelo Joe. Campanha solidária sem fins lucrativos organizada pela comunidade psicanalítica.
+            © 2026 Todos pelo Joe • Estruturas Clínicas na Psicanálise Lacaniana. Todos os direitos reservados.
           </p>
 
           <button
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white/90 transition-colors"
+            className="flex items-center gap-1.5 text-[#F5BD67] hover:text-white transition-colors"
           >
-            <ArrowUp className="w-3.5 h-3.5" />
             <span>Voltar ao topo</span>
+            <ArrowUp className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>

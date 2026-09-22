@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Logo } from './Logo';
-import { Heart, BookOpen, Menu, X, Share2, ArrowRight } from 'lucide-react';
+import { Heart, BookOpen, Menu, X, Share2, Lock } from 'lucide-react';
 import { CAMPAIGN_META } from '../data/campaignData';
 
 interface HeaderProps {
@@ -20,12 +20,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenShareModal }) => {
   }, []);
 
   const navLinks = [
-    { label: 'A Causa', href: '#causa' },
-    { label: 'Sobre o Joel', href: '#historia' },
-    { label: 'O Curso', href: '#curso' },
+    { label: 'Por que estudar', href: '#por-que-estudar' },
+    { label: 'O que será estudado', href: '#conteudo' },
+    { label: 'Para quem', href: '#para-quem' },
     { label: 'Professores', href: '#professores' },
-    { label: 'Inscrição', href: '#inscricao' },
-    { label: 'Dúvidas', href: '#faq' },
+    { label: 'Como funciona', href: '#como-funciona' },
+    { label: 'Causa Todos pelo Joe', href: '#causa' },
+    { label: 'Investimento', href: '#investimento' },
+    { label: 'FAQ', href: '#faq' },
   ];
 
   return (
@@ -33,13 +35,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenShareModal }) => {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
           ? 'bg-[#F1EEE7]/95 backdrop-blur-md shadow-sm py-2.5 border-b border-[#2E4D64]/10'
-          : 'bg-[#F1EEE7] py-4'
+          : 'bg-[#F1EEE7] py-3.5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Brand Logo */}
         <a
-          href="#"
+          href="#inicio"
           className="focus:outline-none focus:ring-2 focus:ring-[#2E4D64] rounded-lg transition-transform hover:scale-[1.01]"
           aria-label="Todos pelo Joe - Início"
         >
@@ -47,12 +49,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenShareModal }) => {
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav className="hidden xl:flex items-center gap-5 text-sm">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-[#2E4D64]/85 hover:text-[#2E4D64] transition-colors relative group py-1"
+              className="font-medium text-[#2E4D64]/80 hover:text-[#2E4D64] transition-colors relative group py-1"
             >
               {link.label}
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#F0A26A] transition-all duration-200 group-hover:w-full" />
@@ -61,10 +63,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenShareModal }) => {
         </nav>
 
         {/* Action Buttons */}
-        <div className="hidden sm:flex items-center gap-3">
+        <div className="hidden sm:flex items-center gap-2.5">
           <button
             onClick={onOpenShareModal}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-[#2E4D64] bg-white border border-[#2E4D64]/20 hover:border-[#F0A26A] hover:text-[#F0A26A] rounded-full transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-[#2E4D64] bg-white border border-[#2E4D64]/20 hover:border-[#F0A26A] hover:text-[#F0A26A] rounded-full transition-all shadow-2xs"
             title="Compartilhar campanha"
           >
             <Share2 className="w-3.5 h-3.5" />
@@ -82,16 +84,16 @@ export const Header: React.FC<HeaderProps> = ({ onOpenShareModal }) => {
           </a>
 
           <a
-            href="#inscricao"
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white bg-[#2E4D64] hover:bg-[#243E51] rounded-full shadow-sm hover:shadow transition-all"
+            href="#investimento"
+            className="inline-flex items-center gap-1.5 px-4.5 py-2 text-xs font-bold uppercase tracking-wider text-white bg-[#2E4D64] hover:bg-[#22394a] rounded-full shadow-sm hover:shadow transition-all"
           >
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>Garantir Vaga</span>
+            <Lock className="w-3.5 h-3.5 text-[#F5BD67]" />
+            <span>INSCREVER-ME</span>
           </a>
         </div>
 
         {/* Mobile menu trigger */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
           <button
             onClick={onOpenShareModal}
             className="p-2 text-[#2E4D64] hover:bg-[#2E4D64]/10 rounded-full"
@@ -111,37 +113,38 @@ export const Header: React.FC<HeaderProps> = ({ onOpenShareModal }) => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#F1EEE7] border-b border-[#2E4D64]/15 px-6 pt-4 pb-6 space-y-4 shadow-lg animate-in slide-in-from-top-2 duration-200">
-          <div className="flex flex-col space-y-3">
+        <div className="xl:hidden bg-[#F1EEE7] border-b border-[#2E4D64]/15 px-6 pt-4 pb-6 space-y-4 shadow-lg animate-in slide-in-from-top-2 duration-200">
+          <div className="flex flex-col space-y-2.5">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-base font-semibold text-[#2E4D64] hover:text-[#F0A26A] py-1 border-b border-[#2E4D64]/10"
+                className="text-sm font-semibold text-[#2E4D64] hover:text-[#F0A26A] py-1.5 border-b border-[#2E4D64]/10"
               >
                 {link.label}
               </a>
             ))}
           </div>
 
-          <div className="pt-2 flex flex-col gap-2.5">
+          <div className="pt-2 flex flex-col gap-2">
             <a
-              href="#inscricao"
+              href="#investimento"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 py-3 text-sm font-bold uppercase tracking-wider text-white bg-[#2E4D64] rounded-xl shadow-sm"
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-[#2E4D64]"
             >
-              <BookOpen className="w-4 h-4" />
-              <span>Inscrever-se no Curso (Kiwify)</span>
+              <Lock className="w-4 h-4 text-[#F5BD67]" />
+              <span>INSCREVER-ME (R$ 697)</span>
             </a>
+
             <a
               href={CAMPAIGN_META.vakinhaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full flex items-center justify-center gap-2 py-3 text-sm font-bold uppercase tracking-wider text-[#5F7666] bg-[#5F7666]/15 hover:bg-[#5F7666]/25 rounded-xl"
+              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-[#5F7666] bg-white border border-[#5F7666]/30"
             >
               <Heart className="w-4 h-4 text-[#5F7666] fill-current" />
-              <span>Contribuir na Vakinha Online</span>
+              <span>Apoiar na Vakinha Oficial</span>
             </a>
           </div>
         </div>

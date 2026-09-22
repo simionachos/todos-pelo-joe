@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { FAQS_DATA } from '../data/campaignData';
-import { ChevronDown, HelpCircle, MessageSquare, Mail } from 'lucide-react';
+import { ChevronDown, HelpCircle, MessageSquare } from 'lucide-react';
 
 export const FaqSection: React.FC = () => {
   const [openIds, setOpenIds] = useState<string[]>([FAQS_DATA[0].id]);
-  const [selectedFilter, setSelectedFilter] = useState<'todos' | 'curso' | 'campanha' | 'transmissao'>('todos');
 
   const toggleAccordion = (id: string) => {
     setOpenIds((prev) =>
@@ -12,72 +11,47 @@ export const FaqSection: React.FC = () => {
     );
   };
 
-  const filteredFaqs =
-    selectedFilter === 'todos'
-      ? FAQS_DATA
-      : FAQS_DATA.filter((item) => item.category === selectedFilter);
-
   return (
-    <section id="faq" className="py-20 bg-[#F1EEE7] relative">
+    <section id="faq" className="py-20 sm:py-24 bg-[#F1EEE7] border-b border-[#2E4D64]/10 relative">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-14">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-[#2E4D64]/10 text-[#2E4D64] mb-3">
-            Perguntas Frequentes
+            <HelpCircle className="w-3.5 h-3.5 text-[#F0A26A]" />
+            FAQ
           </span>
           <h2
-            className="text-3xl sm:text-4xl font-bold text-[#2E4D64] tracking-tight"
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#2E4D64] tracking-tight"
             style={{ fontFamily: 'var(--font-serif)' }}
           >
-            Dúvidas sobre o Curso e a Campanha
+            Perguntas Frequentes
           </h2>
-          <p className="mt-3 text-base text-[#2E4D64]/80">
-            Transparência e clareza sobre cronograma, acesso às aulas, destinação dos recursos e certificação.
+          <p className="mt-3 text-base sm:text-lg text-[#2E4D64]/80">
+            Tire suas dúvidas sobre o curso livre, formatos das aulas, acesso e a campanha Todos pelo Joe.
           </p>
-        </div>
-
-        {/* Filter Chips */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
-          {[
-            { key: 'todos', label: 'Todas as Dúvidas' },
-            { key: 'curso', label: 'Sobre o Curso & Metodologia' },
-            { key: 'campanha', label: 'Sobre o Tratamento & Doações' },
-            { key: 'transmissao', label: 'Acesso & Gravações' },
-          ].map((tab) => (
-            <button
-              key={tab.key}
-              onClick={() => setSelectedFilter(tab.key as any)}
-              className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
-                selectedFilter === tab.key
-                  ? 'bg-[#2E4D64] text-white shadow-xs'
-                  : 'bg-white text-[#2E4D64]/80 hover:bg-white/80 border border-[#2E4D64]/10'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+          <div className="w-20 h-1 bg-[#F0A26A] mx-auto mt-4 rounded-full" />
         </div>
 
         {/* Accordion List */}
         <div className="space-y-3.5">
-          {filteredFaqs.map((faq) => {
+          {FAQS_DATA.map((faq) => {
             const isOpen = openIds.includes(faq.id);
             return (
               <div
                 key={faq.id}
-                className="bg-white rounded-2xl border border-[#2E4D64]/15 overflow-hidden transition-all shadow-2xs"
+                className="bg-white rounded-2xl border border-[#2E4D64]/10 overflow-hidden shadow-2xs transition-all"
               >
                 <button
                   onClick={() => toggleAccordion(faq.id)}
-                  className="w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left focus:outline-none"
+                  className="w-full py-4.5 px-6 flex items-center justify-between text-left gap-4 hover:bg-[#F1EEE7]/40 transition-colors"
                   aria-expanded={isOpen}
                 >
-                  <span className="text-base sm:text-lg font-bold text-[#2E4D64] leading-snug">
+                  <span className="font-bold text-base sm:text-lg text-[#2E4D64]">
                     {faq.question}
                   </span>
                   <div
-                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'bg-[#2E4D64] text-white rotate-180' : 'bg-[#F1EEE7] text-[#2E4D64]'
+                    className={`w-7 h-7 rounded-full bg-[#F1EEE7] flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 bg-[#2E4D64] text-white' : 'text-[#2E4D64]'
                     }`}
                   >
                     <ChevronDown className="w-4 h-4" />
@@ -85,30 +59,13 @@ export const FaqSection: React.FC = () => {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-6 sm:px-6 pt-1 text-sm sm:text-base text-[#1C2D3A]/85 leading-relaxed border-t border-[#2E4D64]/10 mt-1">
-                    <p>{faq.answer}</p>
+                  <div className="px-6 pb-5 pt-1 text-sm sm:text-base text-[#2E4D64]/85 leading-relaxed border-t border-[#2E4D64]/5">
+                    {faq.answer}
                   </div>
                 )}
               </div>
             );
           })}
-        </div>
-
-        {/* Direct Contact Support Box */}
-        <div className="mt-12 p-6 rounded-2xl bg-white/70 border border-[#2E4D64]/15 text-center flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-left">
-            <h4 className="text-base font-bold text-[#2E4D64]">Ainda tem alguma dúvida?</h4>
-            <p className="text-xs sm:text-sm text-[#2E4D64]/75">
-              Nossa equipe de colegas organizadores está à disposição para ajudar.
-            </p>
-          </div>
-          <a
-            href="mailto:todospelojoe@solidariedade.org.br"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-[#2E4D64] bg-[#F1EEE7] hover:bg-[#e4dfd4] transition-all border border-[#2E4D64]/15 shrink-0"
-          >
-            <Mail className="w-4 h-4 text-[#F0A26A]" />
-            <span>Falar com a Organização</span>
-          </a>
         </div>
       </div>
     </section>
