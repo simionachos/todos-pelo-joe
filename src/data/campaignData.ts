@@ -1,4 +1,12 @@
 import { Lecture, TimelineMilestone, FaqItem } from '../types';
+import fotoMarceloVeras from '../assets/images/foto-marcelo-veras.jpg';
+import fotoLeandroBorges from '../assets/images/foto-leandro-borges.jpg';
+import fotoMarcusAndre from '../assets/images/foto-marcus-andre-vieira.jpg';
+import fotoRosangela from '../assets/images/foto-rosangela-ribeiro.jpg';
+import fotoSergioCampos from '../assets/images/foto-sergio-de-campos.jpg';
+import fotoErnestoAnzalone from '../assets/images/foto-ernesto-anzalone.jpg';
+import fotoCristianeBarreto from '../assets/images/foto-cristiane-barreto.jpg';
+import fotoBartyraCastro from '../assets/images/foto-bartyra-ribeiro-de-castro.jpg';
 
 export const CAMPAIGN_META = {
   title: 'Todos pelo Joe',
@@ -36,6 +44,7 @@ export const LECTURES_DATA: Lecture[] = [
     books: ['Conversa de Louco (Lançamento)', 'A morte de si', 'A loucura entre nós', 'Selfie — logo existo', 'Ruídos e silêncios da vida confinada'],
     instagramUrl: 'https://www.instagram.com/marcelofveras/',
     instagramHandle: '@marcelofveras',
+    photoUrl: fotoMarceloVeras,
     avatarSeed: 'marcelo-veras',
     colorAccent: '#2E4D64',
   },
@@ -52,6 +61,7 @@ export const LECTURES_DATA: Lecture[] = [
     credentials: ['Mestre em Psicologia pela PUC Goiás', 'Participante da EBP', 'Apresentador "Divã na CBN"', 'Professor de Pós-graduação'],
     instagramUrl: 'https://www.instagram.com/leandro_borges/',
     instagramHandle: '@leandro_borges',
+    photoUrl: fotoLeandroBorges,
     avatarSeed: 'leandro-borges',
     colorAccent: '#5F7666',
   },
@@ -69,6 +79,7 @@ export const LECTURES_DATA: Lecture[] = [
     books: ['A Paixão', 'Restos', 'A Ética da Paixão', 'A Escrita do Silêncio', 'Psicanálise na Favela'],
     instagramUrl: 'https://www.instagram.com/vieiramarcusandre/',
     instagramHandle: '@vieiramarcusandre',
+    photoUrl: fotoMarcusAndre,
     avatarSeed: 'marcus-andre',
     colorAccent: '#F0A26A',
   },
@@ -83,6 +94,7 @@ export const LECTURES_DATA: Lecture[] = [
     confirmed: true,
     bio: 'Psicanalista, membro da Escola Brasileira de Psicanálise (EBP) e da Associação Mundial de Psicanálise (AMP). Membro do Conselho da Seção Leste-Oeste (SLO) / EBP, com destacada trajetória na investigação clínica das psicoses e transmissão do ensino freudo-lacaniano.',
     credentials: ['Membro da EBP e AMP', 'Conselho da Seção Leste-Oeste EBP', 'Especialista no Caso Schreber e Psicoses'],
+    photoUrl: fotoRosangela,
     avatarSeed: 'rosangela-ribeiro',
     colorAccent: '#2E4D64',
   },
@@ -100,6 +112,7 @@ export const LECTURES_DATA: Lecture[] = [
     books: ['Psicoses ordinárias (Vol. 1 e 2)', 'Passema', 'Supereu', 'A interpretação no ensino de Lacan'],
     instagramUrl: 'https://www.instagram.com/s_decampos/',
     instagramHandle: '@s_decampos',
+    photoUrl: fotoSergioCampos,
     avatarSeed: 'sergio-de-campos',
     colorAccent: '#5F7666',
   },
@@ -117,6 +130,7 @@ export const LECTURES_DATA: Lecture[] = [
     credentials: ['Doutor em Estudos Psicanalíticos (UFMG)', 'UdelaR Uruguai', 'Ex-coordenador Transmissão Lacaniana UFMG', 'Membro EBP e AMP'],
     instagramUrl: 'https://www.instagram.com/ernesto.anzalone/',
     instagramHandle: '@ernesto.anzalone',
+    photoUrl: fotoErnestoAnzalone,
     avatarSeed: 'ernesto-anzalone',
     colorAccent: '#F5BD67',
   },
@@ -133,6 +147,7 @@ export const LECTURES_DATA: Lecture[] = [
     credentials: ['Mestre em Psicanálise (UFMG)', 'Membro EBP e AMP', 'Supervisora clínica de Saúde Mental', 'Ex-Diretora de Biblioteca EBP-MG'],
     instagramUrl: 'https://www.instagram.com/cristianesaudebarreto/',
     instagramHandle: '@cristianesaudebarreto',
+    photoUrl: fotoCristianeBarreto,
     avatarSeed: 'cristiane-barreto',
     colorAccent: '#F0A26A',
   },
@@ -150,6 +165,7 @@ export const LECTURES_DATA: Lecture[] = [
     books: ['Diários de Bordo', 'Não Sem Eles', 'Quem é Meu Aluno?'],
     instagramUrl: 'https://www.instagram.com/bartyraribeirodecastro/',
     instagramHandle: '@bartyraribeirodecastro',
+    photoUrl: fotoBartyraCastro,
     avatarSeed: 'bartyra-castro',
     colorAccent: '#5F7666',
   },

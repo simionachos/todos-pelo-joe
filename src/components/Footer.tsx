@@ -14,9 +14,7 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Brand & Mission Column */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="bg-white/10 p-4 rounded-2xl inline-block backdrop-blur-xs">
-              <Logo variant="horizontal" lightMode={true} />
-            </div>
+            <Logo variant="footer" />
 
             <p className="text-sm text-white/80 max-w-sm leading-relaxed">
               Uma iniciativa solidária que reúne psicanalistas da Escola Brasileira de Psicanálise (EBP) 

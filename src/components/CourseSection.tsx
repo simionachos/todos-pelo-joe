@@ -154,17 +154,28 @@ export const CourseSection: React.FC = () => {
                   {/* Speaker Info */}
                   <div className="pt-2">
                     <div className="flex items-center gap-3">
-                      {/* Stylized Avatar Badge with Initials and Brand Color Accent */}
-                      <div
-                        className="w-13 h-13 rounded-2xl flex items-center justify-center font-bold text-white text-base shadow-xs shrink-0"
-                        style={{ backgroundColor: lecture.colorAccent }}
-                      >
-                        {lecture.speakerName
-                          .split(' ')
-                          .map((n) => n[0])
-                          .slice(0, 2)
-                          .join('')}
-                      </div>
+                      {/* Professor Real Portrait or Stylized Fallback */}
+                      {lecture.photoUrl ? (
+                        <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden shadow-xs shrink-0 border-2 border-white bg-[#F1EEE7]">
+                          <img
+                            src={lecture.photoUrl}
+                            alt={lecture.speakerName}
+                            className="w-full h-full object-cover object-center"
+                            referrerPolicy="no-referrer"
+                          />
+                        </div>
+                      ) : (
+                        <div
+                          className="w-14 h-14 rounded-2xl flex items-center justify-center font-bold text-white text-base shadow-xs shrink-0"
+                          style={{ backgroundColor: lecture.colorAccent }}
+                        >
+                          {lecture.speakerName
+                            .split(' ')
+                            .map((n) => n[0])
+                            .slice(0, 2)
+                            .join('')}
+                        </div>
+                      )}
                       <div>
                         <h4 className="text-lg font-bold text-[#2E4D64]">
                           {lecture.speakerName}

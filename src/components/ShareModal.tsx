@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Copy, Check, MessageCircle, Mail, Share2 } from 'lucide-react';
 import { CAMPAIGN_META } from '../data/campaignData';
+import logoJoeImage from '../assets/images/logo-joe.jpeg';
 
 interface ShareModalProps {
   isOpen: boolean;
@@ -67,9 +68,12 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
 
         {/* Modal Header */}
         <div className="text-center mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-[#F0A26A]/15 text-[#F0A26A] flex items-center justify-center mx-auto mb-3">
-            <Share2 className="w-6 h-6" />
-          </div>
+          <img
+            src={logoJoeImage}
+            alt="Todos pelo Joe"
+            className="w-28 sm:w-32 h-auto mx-auto mb-3 object-contain rounded-xl"
+            referrerPolicy="no-referrer"
+          />
           <h3
             className="text-2xl font-bold text-[#2E4D64]"
             style={{ fontFamily: 'var(--font-serif)' }}

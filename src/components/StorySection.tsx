@@ -1,12 +1,26 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { TIMELINE_DATA, CAMPAIGN_META } from '../data/campaignData';
 import { Heart, ArrowUpRight, Share2, ShieldAlert, Sparkles, CheckCircle2 } from 'lucide-react';
+import fotoJoel1 from '../assets/images/foto-joel-001.jpeg';
+import fotoJoel2 from '../assets/images/foto-joel-002.jpeg';
+import fotoJoel3 from '../assets/images/foto-joel-003.jpeg';
+import fotoJoel4 from '../assets/images/foto-joel-004.jpeg';
+import fotoJoel5 from '../assets/images/foto-joel-005.jpeg';
 
 interface StorySectionProps {
   onOpenShareModal: () => void;
 }
 
+const JOEL_PHOTOS = [
+  { src: fotoJoel1, label: 'Joel' },
+  { src: fotoJoel2, label: 'Joel com amigos' },
+  { src: fotoJoel3, label: 'Momento de união' },
+  { src: fotoJoel4, label: 'Joel' },
+  { src: fotoJoel5, label: 'Juntos pelo Joel' },
+];
+
 export const StorySection: React.FC<StorySectionProps> = ({ onOpenShareModal }) => {
+  const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(0);
   return (
     <section id="historia" className="py-20 bg-white border-y border-[#2E4D64]/10 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -37,12 +51,12 @@ export const StorySection: React.FC<StorySectionProps> = ({ onOpenShareModal }) 
 
               <div className="relative rounded-2xl overflow-hidden shadow-lg border-4 border-white bg-[#F1EEE7]">
                 <img
-                  src="/src/assets/images/joel_hope_portrait_1789998714776.jpg"
-                  alt="Joel, psicanalista e amigo"
-                  className="w-full h-auto object-cover object-center aspect-[4/5]"
+                  src={JOEL_PHOTOS[selectedPhotoIndex].src}
+                  alt={JOEL_PHOTOS[selectedPhotoIndex].label}
+                  className="w-full h-80 sm:h-96 object-cover object-top transition-all duration-300"
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#2E4D64]/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2E4D64]/85 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
                   <p className="text-xs font-semibold uppercase tracking-widest text-[#F5BD67]">
                     Joel • Psicanalista & Amigo
@@ -54,6 +68,29 @@ export const StorySection: React.FC<StorySectionProps> = ({ onOpenShareModal }) 
                     “Cada contribuição é uma oportunidade real de continuar lutando pela vida.”
                   </p>
                 </div>
+              </div>
+
+              {/* Photo Thumbnails */}
+              <div className="mt-3 flex items-center justify-center gap-2">
+                {JOEL_PHOTOS.map((photo, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => setSelectedPhotoIndex(idx)}
+                    className={`relative w-12 h-12 rounded-xl overflow-hidden border-2 transition-all ${
+                      selectedPhotoIndex === idx
+                        ? 'border-[#F0A26A] scale-105 shadow-xs ring-2 ring-[#F0A26A]/30'
+                        : 'border-white/80 opacity-70 hover:opacity-100'
+                    }`}
+                    title={photo.label}
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.label}
+                      className="w-full h-full object-cover"
+                      referrerPolicy="no-referrer"
+                    />
+                  </button>
+                ))}
               </div>
 
               {/* Solidarity Quote Badge */}

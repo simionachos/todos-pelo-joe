@@ -15,6 +15,7 @@ export interface Lecture {
   books?: string[];
   instagramUrl?: string;
   instagramHandle?: string;
+  photoUrl?: string;
   avatarSeed: string;
   colorAccent: string;
 }
