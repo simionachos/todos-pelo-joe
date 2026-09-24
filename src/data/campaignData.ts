@@ -21,7 +21,8 @@ export const CAMPAIGN_META = {
   coursePrice: 'R$ 697',
   installmentPrice: 'em até 12x',
   kiwifyUrl: 'https://pay.kiwify.com.br/CpKDarf',
-  vakinhaUrl: 'https://www.vakinha.com.br/',
+  vakinhaUrl:
+    'https://www.vakinha.com.br/vaquinha/todos-pelo-joel-uma-corrente-de-solidariedade-pela-minha-vida-e-pelo-meu-tratamento',
   pixKey: 'todospelojoe@solidariedade.org.br',
   pixBeneficiary: 'Campanha Todos pelo Joe / Joel',
   startDate: '05 de outubro',

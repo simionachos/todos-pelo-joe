@@ -1,8 +1,22 @@
 import React from 'react';
-import logoJoeImage from '../assets/images/logo-joe.jpeg';
+import logoHorizontalCor from '../assets/images/logo-horizontal-cor.png';
+import logoCor from '../assets/images/logo-cor.png';
+import logoHorizontalBranco from '../assets/images/logo-horizontal-branco.png';
+import logoBranco from '../assets/images/logo-branco.png';
+
+export type LogoVariant =
+  | 'menu'
+  | 'horizontal'
+  | 'hero'
+  | 'full'
+  | 'final-blue'
+  | 'horizontal-white'
+  | 'footer'
+  | 'white'
+  | 'icon';
 
 interface LogoProps {
-  variant?: 'full' | 'horizontal' | 'icon' | 'footer';
+  variant?: LogoVariant;
   className?: string;
   lightMode?: boolean;
 }
@@ -10,41 +24,56 @@ interface LogoProps {
 export const Logo: React.FC<LogoProps> = ({
   variant = 'full',
   className = '',
-  lightMode = false,
 }) => {
-  if (variant === 'horizontal' || variant === 'icon') {
+  // 1. Logo Menu (horizontal colorido): src/assets/images/logo-horizontal-cor.png
+  if (variant === 'menu' || variant === 'horizontal' || variant === 'icon') {
     return (
-      <div className={`flex items-center gap-3 ${className}`}>
+      <div className={`flex items-center ${className}`}>
         <img
-          src={logoJoeImage}
-          alt="Todos pelo Joe - Juntos por mais dias de vida"
-          className="h-12 sm:h-14 w-auto object-contain rounded-xl drop-shadow-2xs transition-transform hover:scale-[1.02]"
+          src={logoHorizontalCor}
+          alt="Todos pelo Joe"
+          className="h-10 sm:h-12 w-auto object-contain transition-transform hover:scale-[1.02]"
           referrerPolicy="no-referrer"
         />
       </div>
     );
   }
 
-  if (variant === 'footer') {
+  // 2. Logo Final do site / fundo azul (horizontal branco): src/assets/images/logo-horizontal-branco.png
+  if (variant === 'final-blue' || variant === 'horizontal-white') {
     return (
-      <div className={`inline-block bg-white p-2.5 sm:p-3 rounded-2xl shadow-xs border border-white/20 ${className}`}>
+      <div className={`flex items-center justify-center ${className}`}>
         <img
-          src={logoJoeImage}
-          alt="Todos pelo Joe - Juntos por mais dias de vida"
-          className="h-16 sm:h-20 w-auto object-contain"
+          src={logoHorizontalBranco}
+          alt="Todos pelo Joe"
+          className="h-14 sm:h-16 md:h-20 w-auto object-contain transition-transform hover:scale-[1.02]"
           referrerPolicy="no-referrer"
         />
       </div>
     );
   }
 
-  // Full default variant (used in Hero, central highlights, etc.)
+  // 3. Logo Rodapé (vertical branco): src/assets/images/logo-branco.png
+  if (variant === 'footer' || variant === 'white') {
+    return (
+      <div className={`inline-block ${className}`}>
+        <img
+          src={logoBranco}
+          alt="Todos pelo Joe"
+          className="h-28 sm:h-36 w-auto object-contain transition-transform hover:scale-[1.02]"
+          referrerPolicy="no-referrer"
+        />
+      </div>
+    );
+  }
+
+  // 4. Logo Começo da página / Hero (vertical colorido): src/assets/images/logo-cor.png
   return (
     <div className={`flex flex-col items-center justify-center ${className}`}>
       <img
-        src={logoJoeImage}
-        alt="Todos pelo Joe - Juntos por mais dias de vida"
-        className="w-48 sm:w-56 md:w-64 h-auto object-contain rounded-2xl drop-shadow-sm transition-transform hover:scale-[1.01]"
+        src={logoCor}
+        alt="Todos pelo Joe"
+        className="h-36 sm:h-44 md:h-52 w-auto object-contain drop-shadow-sm transition-transform hover:scale-[1.01]"
         referrerPolicy="no-referrer"
       />
     </div>

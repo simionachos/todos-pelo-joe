@@ -12,7 +12,7 @@ export const FinalCtaSection: React.FC = () => {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
         <div className="flex justify-center mb-6">
-          <Logo variant="footer" />
+          <Logo variant="horizontal-white" />
         </div>
 
         <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#F5BD67] bg-white/10 border border-white/15 mb-6">

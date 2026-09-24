@@ -16,8 +16,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenShareModal }) => {
       <div className="absolute top-60 -right-20 w-96 h-96 bg-[#2E4D64]/10 rounded-full blur-2xl -z-10 pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Brand Logo Display (hidden on mobile, visible on desktop/tablet) */}
-        <div className="hidden sm:flex justify-center mb-8">
+        {/* Brand Logo Display */}
+        <div className="flex justify-center mb-6 sm:mb-8">
           <Logo variant="full" />
         </div>
 
