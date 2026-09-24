@@ -1,7 +1,7 @@
 import React from 'react';
 import { CAMPAIGN_META } from '../data/campaignData';
 import { Logo } from './Logo';
-import { Heart, BookOpen, ArrowUpRight, Share2 } from 'lucide-react';
+import { Heart, Lock, ArrowUpRight, Share2 } from 'lucide-react';
 
 interface HeroProps {
   onOpenShareModal: () => void;
@@ -16,8 +16,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenShareModal }) => {
       <div className="absolute top-60 -right-20 w-96 h-96 bg-[#2E4D64]/10 rounded-full blur-2xl -z-10 pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Brand Logo Display */}
-        <div className="flex justify-center mb-8">
+        {/* Brand Logo Display (hidden on mobile, visible on desktop/tablet) */}
+        <div className="hidden sm:flex justify-center mb-8">
           <Logo variant="full" />
         </div>
 
@@ -44,10 +44,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenShareModal }) => {
           {/* Primary Action Button [INSCREVER-ME] */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
             <a
-              href="#investimento"
+              href={CAMPAIGN_META.kiwifyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-10 py-4.5 text-base sm:text-lg font-bold uppercase tracking-wider text-white bg-[#2E4D64] hover:bg-[#22394a] rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5"
             >
-              <BookOpen className="w-5 h-5 text-[#F5BD67]" />
+              <Lock className="w-5 h-5 text-[#F5BD67]" />
               <span>INSCREVER-ME</span>
             </a>
 

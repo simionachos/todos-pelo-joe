@@ -82,7 +82,7 @@ export const ProfessorsSection: React.FC = () => {
                 </div>
 
                 {/* Speaker Bio */}
-                <p className="text-xs sm:text-sm text-[#2E4D64]/80 leading-relaxed mb-4">
+                <p className="text-xs sm:text-sm text-[#2E4D64]/80 leading-relaxed mb-4 whitespace-pre-line">
                   {lecture.bio}
                 </p>
 
@@ -109,9 +109,9 @@ export const ProfessorsSection: React.FC = () => {
                 )}
               </div>
 
-              {/* Footer: Instagram link if available */}
-              {lecture.instagramUrl && (
-                <div className="pt-3 border-t border-[#2E4D64]/10 flex items-center justify-between text-xs">
+              {/* Footer: Instagram link if available and Affiliation */}
+              <div className="pt-3 border-t border-[#2E4D64]/10 flex items-center justify-between text-xs mt-2">
+                {lecture.instagramUrl ? (
                   <a
                     href={lecture.instagramUrl}
                     target="_blank"
@@ -121,12 +121,16 @@ export const ProfessorsSection: React.FC = () => {
                     <Instagram className="w-3.5 h-3.5 text-[#F0A26A]" />
                     <span>{lecture.instagramHandle || 'Instagram'}</span>
                   </a>
-
-                  <span className="text-[11px] text-[#2E4D64]/50">
-                    EBP / AMP
+                ) : (
+                  <span className="text-[#2E4D64]/40 text-[11px] italic">
+                    Docente Convidada
                   </span>
-                </div>
-              )}
+                )}
+
+                <span className="text-[11px] font-semibold text-[#5F7666]">
+                  {lecture.speakerTitle.includes('EBP') ? 'EBP / AMP' : 'Confirmado'}
+                </span>
+              </div>
             </div>
           ))}
         </div>

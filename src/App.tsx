@@ -83,7 +83,9 @@ export default function App() {
         </a>
 
         <a
-          href="#investimento"
+          href={CAMPAIGN_META.kiwifyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           className="flex-1 flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#2E4D64] shadow-xs"
         >
           <Lock className="w-4 h-4 text-[#F5BD67]" />

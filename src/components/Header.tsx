@@ -65,7 +65,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenShareModal }) => {
         {/* Action Button */}
         <div className="hidden sm:flex items-center">
           <a
-            href="#investimento"
+            href={CAMPAIGN_META.kiwifyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#2E4D64] hover:bg-[#22394a] rounded-full shadow-sm hover:shadow transition-all"
           >
             <Lock className="w-3.5 h-3.5 text-[#F5BD67]" />
@@ -110,7 +112,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenShareModal }) => {
 
           <div className="pt-2 flex flex-col gap-2">
             <a
-              href="#investimento"
+              href={CAMPAIGN_META.kiwifyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
               className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-[#2E4D64]"
             >

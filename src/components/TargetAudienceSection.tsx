@@ -28,10 +28,6 @@ export const TargetAudienceSection: React.FC = () => {
             {TARGET_AUDIENCE_DATA.lead}
           </p>
 
-          <p className="text-base sm:text-lg text-[#2E4D64]/85 leading-relaxed mb-8">
-            {TARGET_AUDIENCE_DATA.body}
-          </p>
-
           <div className="p-5 rounded-2xl bg-[#5F7666]/10 border border-[#5F7666]/20 flex items-start gap-4">
             <Sparkles className="w-6 h-6 text-[#F0A26A] shrink-0 mt-0.5" />
             <p className="text-base sm:text-lg font-semibold text-[#2E4D64] italic">
