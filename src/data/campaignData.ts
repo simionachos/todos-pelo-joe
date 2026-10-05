@@ -29,7 +29,7 @@ export const CAMPAIGN_META = {
   endDate: '14 de dezembro',
   guaranteeText: 'Garantia de 7 dias contados a partir da primeira aula (05/10), conforme definido na reunião.',
   ctaFinalText:
-    'Entender estrutura clínica não é sobre acumular rótulos — é sobre ganhar segurança para conduzir um tratamento. E, ao se inscrever, você também faz parte da campanha “Todos pelo Joe”. Garanta sua vaga no Curso Livre Estruturas Clínicas.',
+    'Entender estrutura clínica não é sobre acumular rótulos,  é sobre ganhar segurança para conduzir um tratamento. E, ao se inscrever, você também faz parte da campanha “Todos pelo Joe”. Garanta sua vaga no Curso Livre Estruturas Clínicas.',
 };
 
 export const WHY_STUDY_DATA = {

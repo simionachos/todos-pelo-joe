@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { CAUSE_DATA, TIMELINE_DATA, CAMPAIGN_META } from '../data/campaignData';
-import { Heart, ArrowUpRight, Share2, Copy, Check, ShieldAlert, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Heart, ArrowUpRight, Share2, ShieldAlert, Sparkles, CheckCircle2 } from 'lucide-react';
 import fotoJoel1 from '../assets/images/foto-joel-001.jpeg';
 import fotoJoel2 from '../assets/images/foto-joel-002.jpeg';
 import fotoJoel3 from '../assets/images/foto-joel-003.jpeg';
@@ -21,13 +21,6 @@ const JOEL_PHOTOS = [
 
 export const CauseSection: React.FC<CauseSectionProps> = ({ onOpenShareModal }) => {
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(0);
-  const [pixCopied, setPixCopied] = useState(false);
-
-  const handleCopyPix = () => {
-    navigator.clipboard.writeText(CAMPAIGN_META.pixKey);
-    setPixCopied(true);
-    setTimeout(() => setPixCopied(false), 2500);
-  };
 
   return (
     <section id="causa" className="py-20 sm:py-24 bg-[#F1EEE7] border-b border-[#2E4D64]/10 relative">
@@ -73,14 +66,6 @@ export const CauseSection: React.FC<CauseSectionProps> = ({ onOpenShareModal }) 
                 <span>Doar na Vakinha Oficial</span>
                 <ArrowUpRight className="w-4 h-4 opacity-75" />
               </a>
-
-              <button
-                onClick={handleCopyPix}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-xs uppercase tracking-wider text-[#2E4D64] bg-[#F1EEE7] hover:bg-white border border-[#2E4D64]/20 transition-all shadow-2xs"
-              >
-                {pixCopied ? <Check className="w-4 h-4 text-[#5F7666]" /> : <Copy className="w-4 h-4 text-[#F0A26A]" />}
-                <span>{pixCopied ? 'Chave PIX Copiada!' : 'Copiar Chave PIX'}</span>
-              </button>
 
               <button
                 onClick={onOpenShareModal}
